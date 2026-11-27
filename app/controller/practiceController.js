@@ -24,6 +24,9 @@ router.get(
   "/dashboard",
   requirePermission("dashboard:read"),
   asyncHandler(async (req, res) => {
+    if (req.session.staff.accountType === "patient") {
+      return res.redirect(`/patients/${req.session.staff.patientId}`);
+    }
     const patientCount = await repository.countPatients();
     return res.render("pages/dashboard", {
       patientCount,
@@ -36,6 +39,9 @@ router.get(
   "/patients",
   requirePermission("patients:read"),
   asyncHandler(async (req, res) => {
+    if (req.session.staff.accountType === "patient") {
+      return res.redirect(`/patients/${req.session.staff.patientId}`);
+    }
     const search = String(req.query.search || "");
     const patients = await repository.searchPatients(req.query.search);
     return res.render("pages/patients", { patients, search });
@@ -126,6 +132,12 @@ router.get(
     if (!id) {
       return res.status(404).render("pages/not-found");
     }
+    if (
+      req.session.staff.accountType === "patient" &&
+      req.session.staff.patientId !== id
+    ) {
+      return res.status(403).render("pages/forbidden");
+    }
     const patient = await repository.getPatientById(id);
     if (!patient) {
       return res.status(404).render("pages/not-found");
@@ -136,6 +148,13 @@ router.get(
     const canWriteClinical = hasPermission(role, "clinical:write");
     const canReadMedication = hasPermission(role, "medications:read");
     const canWriteMedication = hasPermission(role, "medications:write");
+    const canUpdatePatient = hasPermission(role, "patients:update");
+    const canManagePortal =
+      req.session.staff.accountType === "staff" &&
+      canUpdatePatient;
+    const patientAccount = canManagePortal
+      ? await repository.getPatientAccount(id)
+      : null;
     const [clinicalEntries, medications] = canReadClinical
       ? await Promise.all([
           repository.listClinicalEntries(id),
@@ -151,6 +170,9 @@ router.get(
       canWriteClinical,
       canReadMedication,
       canWriteMedication,
+      canUpdatePatient,
+      canManagePortal,
+      patientAccount,
       entryTypes: clinicalEntryTypes,
     });
   }),
@@ -247,6 +269,32 @@ router.post(
   }),
 );
 
+router.post(
+  "/patients/:id/access",
+  requirePermission("patients:update"),
+  asyncHandler(async (req, res) => {
+    const id = parseId(req.params.id);
+    const email = String(req.body.email || "").trim();
+    const password = String(req.body.password || "");
+    if (!id || !isValidEmail(email) || !password || password.length > 128) {
+      return res.status(400).send("Enter a valid email and password.");
+    }
+    if (!(await repository.getPatientById(id))) {
+      return res.status(404).render("pages/not-found");
+    }
+
+    try {
+      await repository.upsertPatientAccount(id, email, password);
+    } catch (error) {
+      if (error.code === "ER_DUP_ENTRY") {
+        return res.status(409).send("That patient portal email is already in use.");
+      }
+      throw error;
+    }
+    return res.redirect(`/patients/${id}`);
+  }),
+);
+
 router.get(
   "/staff",
   requirePermission("staff:manage"),
@@ -270,12 +318,13 @@ router.post(
       !fullName ||
       fullName.length > 120 ||
       !isValidEmail(email) ||
-      password.length < 12 ||
+      !password ||
+      password.length > 128 ||
       !roles.includes(role)
     ) {
       return res.status(400).render("pages/staff", {
         staffMembers: await repository.listStaff(),
-        error: "Enter a name, valid email, role, and password of at least 12 characters.",
+        error: "Enter a name, valid email, role, and password.",
       });
     }
 

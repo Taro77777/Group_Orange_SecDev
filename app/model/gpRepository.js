@@ -48,6 +48,20 @@ async function initializeSchema() {
     [],
   );
   await db.query(
+    `CREATE TABLE IF NOT EXISTS gp_patient_accounts (
+      id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      patient_id INT NOT NULL UNIQUE,
+      email VARCHAR(190) NOT NULL UNIQUE,
+      password_hash VARCHAR(255) NOT NULL,
+      is_active BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      CONSTRAINT gp_patient_accounts_patient_fk
+        FOREIGN KEY (patient_id) REFERENCES gp_patients(id)
+    ) ENGINE=InnoDB`,
+    [],
+  );
+  await db.query(
     `CREATE TABLE IF NOT EXISTS gp_clinical_entries (
       id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
       patient_id INT NOT NULL,
@@ -330,6 +344,57 @@ async function setMedicationStatus(patientId, medicationId, status) {
   return result.affectedRows > 0;
 }
 
+async function findPatientForPortalRegistration(email, dateOfBirth) {
+  const rows = await db.query(
+    `SELECT p.id, p.first_name, p.last_name, p.preferred_name, p.email
+     FROM gp_patients p
+     LEFT JOIN gp_patient_accounts a ON a.patient_id = p.id
+     WHERE LOWER(p.email) = ? AND p.date_of_birth = ? AND a.id IS NULL
+     LIMIT 1`,
+    [normalizeEmail(email), dateOfBirth],
+  );
+  return rows[0] || null;
+}
+
+async function getPatientAccountByEmail(email) {
+  const rows = await db.query(
+    `SELECT a.id, a.patient_id, a.email, a.password_hash, a.is_active,
+            p.first_name, p.last_name, p.preferred_name
+     FROM gp_patient_accounts a
+     JOIN gp_patients p ON p.id = a.patient_id
+     WHERE a.email = ?
+     LIMIT 1`,
+    [normalizeEmail(email)],
+  );
+  return rows[0] || null;
+}
+
+async function getPatientAccount(patientId) {
+  const rows = await db.query(
+    `SELECT id, patient_id, email, is_active, created_at, updated_at
+     FROM gp_patient_accounts
+     WHERE patient_id = ?
+     LIMIT 1`,
+    [patientId],
+  );
+  return rows[0] || null;
+}
+
+async function upsertPatientAccount(patientId, email, password) {
+  const passwordHash = await bcrypt.hash(password, 12);
+  await db.query(
+    `INSERT INTO gp_patient_accounts
+      (patient_id, email, password_hash, is_active)
+     VALUES (?, ?, ?, TRUE)
+     ON DUPLICATE KEY UPDATE
+      email = VALUES(email),
+      password_hash = VALUES(password_hash),
+      is_active = TRUE`,
+    [patientId, normalizeEmail(email), passwordHash],
+  );
+  return getPatientAccount(patientId);
+}
+
 function normalizeEmail(email) {
   return email.trim().toLowerCase();
 }
@@ -358,4 +423,8 @@ module.exports = {
   createMedication,
   listMedications,
   setMedicationStatus,
+  findPatientForPortalRegistration,
+  getPatientAccountByEmail,
+  getPatientAccount,
+  upsertPatientAccount,
 };

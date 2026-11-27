@@ -24,7 +24,7 @@ block content
                 option(value="Receptionist") Receptionist
                 option(value="Practice administrator") Practice administrator
             label(for="password") Temporary password
-            input#password(name="password" type="password" required minlength="12" autocomplete="new-password")
+            input#password(name="password" type="password" required maxlength="128" autocomplete="new-password")
             .form-actions
                 button.button.button-primary(type="submit") Create staff account
 

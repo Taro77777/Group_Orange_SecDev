@@ -31,6 +31,12 @@ const rolePermissions = Object.freeze({
     "patients:create",
     "patients:update",
   ],
+  Patient: [
+    "dashboard:read",
+    "patients:read",
+    "clinical:read",
+    "medications:read",
+  ],
 });
 
 function hasPermission(role, permission) {

@@ -23,7 +23,8 @@ test("only doctors can change medication tracking entries", () => {
   assert.equal(hasPermission("Receptionist", "medications:read"), false);
 });
 
-test("unknown roles do not receive permissions", () => {
-  assert.equal(hasPermission("Patient", "patients:read"), false);
+test("patient and unknown role permissions are isolated", () => {
+  assert.equal(hasPermission("Patient", "patients:read"), true);
+  assert.equal(hasPermission("Patient", "clinical:read"), true);
   assert.equal(hasPermission(undefined, "staff:manage"), false);
 });

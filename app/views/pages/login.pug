@@ -2,9 +2,9 @@ extends ../layout
 
 block content
     section.auth-panel
-        p.eyebrow Staff access
+        p.eyebrow Practice and patient access
         h1 Sign in to PracticeDesk
-        p.help-text Use your practice staff account.
+        p.help-text Staff and registered patients can sign in with their email and password.
         if error
             p.form-error(role="alert")= error
         form.form-stack(action="/login" method="POST")
@@ -14,5 +14,7 @@ block content
             label(for="password") Password
             input#password(name="password" type="password" required autocomplete="current-password")
             button.button.button-primary(type="submit") Sign in
+        p.minor-link
+            a(href="/patient/register") Register as a patient
         p.minor-link
             a(href="/") Back to welcome page

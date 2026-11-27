@@ -1,19 +1,22 @@
 extends ../layout
 
 block content
+    - const dobParts = String(patient.date_of_birth).slice(0, 10).split("-")
+    - const ukDateOfBirth = dobParts.length === 3 ? `${dobParts[2]}/${dobParts[1]}/${dobParts[0]}` : "Not recorded"
     a.back-link(href="/patients") ← Patient directory
     section.patient-heading
         div
             p.eyebrow= "Patient record PD-" + String(patient.id).padStart(5, "0")
             h1= [patient.preferred_name || patient.first_name, patient.last_name].join(" ")
-            p.lead= "Date of birth: " + patient.date_of_birth
+            p.lead= "Date of birth: " + ukDateOfBirth
         span.record-status Demographic record
 
     .record-grid
         section.panel
             .section-title
                 h2 Contact details
-                a.table-link(href="/patients/" + patient.id + "/edit") Edit
+                if canUpdatePatient
+                    a.table-link(href="/patients/" + patient.id + "/edit") Edit
             dl.detail-list
                 dt Phone
                 dd= patient.phone || "Not recorded"
@@ -102,3 +105,19 @@ block content
                         label(for="trackingNote") Tracking note (optional)
                         textarea#trackingNote(name="trackingNote" maxlength="500" rows="2")
                         button.button.button-primary(type="submit") Add tracking entry
+
+    if canManagePortal
+        section.panel
+            .section-title
+                div
+                    p.eyebrow Patient portal
+                    h2 Patient login access
+            if patientAccount
+                p.minor-link= "Portal account: " + patientAccount.email
+            form.form-stack.entry-form(action="/patients/" + patient.id + "/access" method="POST")
+                input(type="hidden" name="_csrf" value=csrfToken)
+                label(for="portalEmail") Login email
+                input#portalEmail(name="email" type="email" maxlength="190" value=(patientAccount ? patientAccount.email : patient.email) required autocomplete="email")
+                label(for="portalPassword") Password
+                input#portalPassword(name="password" type="password" maxlength="128" required autocomplete="new-password")
+                button.button.button-primary(type="submit")= patientAccount ? "Update patient login" : "Create patient login"

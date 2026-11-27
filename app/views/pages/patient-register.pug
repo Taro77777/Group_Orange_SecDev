@@ -1,0 +1,20 @@
+extends ../layout
+
+block content
+    section.auth-panel
+        p.eyebrow Patient portal
+        h1 Create your patient account
+        p.help-text Use the email and date of birth from your practice patient record.
+        if error
+            p.form-error(role="alert")= error
+        form.form-stack(action="/patient/register" method="POST")
+            input(type="hidden" name="_csrf" value=csrfToken)
+            label(for="email") Patient email address
+            input#email(name="email" type="email" required maxlength="190" value=(formData.email || "") autocomplete="email")
+            label(for="dateOfBirth") Date of birth
+            input#dateOfBirth(name="dateOfBirth" type="date" required value=(formData.dateOfBirth || "") autocomplete="bday")
+            label(for="password") Password
+            input#password(name="password" type="password" required maxlength="128" autocomplete="new-password")
+            button.button.button-primary(type="submit") Create patient account
+        p.minor-link
+            a(href="/login") Already registered? Sign in

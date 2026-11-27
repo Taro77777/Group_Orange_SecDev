@@ -9,7 +9,8 @@ block content
                 | A training environment for organising patient demographics,
                 | care-team notes, and medication tracking.
             if setupComplete
-                a.button.button-primary(href="/login") Staff sign in
+                a.button.button-primary(href="/login") Sign in
+                a.button(href="/patient/register") Register as a patient
             else
                 a.button.button-primary(href="/setup") Set up the practice
         aside.hero-panel
@@ -19,9 +20,3 @@ block content
                 li Patient details in one simple record
                 li Separate clinical notes and personal issues
                 li Staff access based on role
-    section.landing-note
-        h2 What this prototype is for
-        p
-            | PracticeDesk is a coursework prototype. Enter synthetic examples only;
-            | it is not connected to NHS services, does not prescribe medication, and
-            | must not be used to make care decisions.

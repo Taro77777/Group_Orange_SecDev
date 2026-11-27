@@ -25,14 +25,21 @@ const lastNames = [
 ];
 
 const streets = [
-  "Example Road", "Sample Lane", "Meadow View", "Orchard Close",
-  "Station Road", "Millbank Street", "Willow Crescent", "Parkside Walk",
-  "Churchfield Avenue", "Riverside Mews",
+  "Roehampton Lane", "Putney Heath Lane", "Upper Richmond Road",
+  "High Street", "Church Road", "King Street", "Queen's Ride",
+  "Barnes High Street", "Richmond Road", "Southfield Road",
 ];
 
 const towns = [
-  "Sampleton", "Exampleford", "Northbridge", "Westbrook", "Meadowby",
-  "Rivermere", "Oakleigh", "Fairbourne", "Highfield", "Greenleigh",
+  "Roehampton, London", "Putney, London", "Barnes, London",
+  "Richmond, London", "Wimbledon, London", "Kingston upon Thames",
+  "Ham, Richmond", "Mortlake, London", "Earlsfield, London",
+  "Southfields, London",
+];
+
+const postcodes = [
+  "SW15 1AA", "SW15 2AB", "SW13 9PP", "TW10 6QF", "SW19 1NE",
+  "KT2 5AU", "TW10 7PQ", "SW14 8BJ", "SW18 3AB", "SW18 5LX",
 ];
 
 const histories = [
@@ -111,6 +118,24 @@ async function seedSyntheticPatients() {
         [email],
       );
       if (existing.length) {
+        const patient = createPatient(index, email);
+        await connection.execute(
+          `UPDATE gp_patients
+           SET first_name = ?, last_name = ?, preferred_name = ?, date_of_birth = ?,
+               phone = ?, address = ?, emergency_contact_name = ?, emergency_contact_phone = ?
+           WHERE id = ?`,
+          [
+            patient.firstName,
+            patient.lastName,
+            patient.preferredName,
+            patient.dateOfBirth,
+            patient.phone,
+            patient.address,
+            patient.emergencyContactName,
+            patient.emergencyContactPhone,
+            existing[0].id,
+          ],
+        );
         continue;
       }
 
@@ -223,11 +248,11 @@ function createPatient(index, email) {
     lastName: lastNames[(index * 7) % lastNames.length],
     preferredName,
     dateOfBirth: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
-    phone: `01632 960${String(index + 1).padStart(3, "0")}`,
+    phone: `07700 900${String(index + 1).padStart(3, "0").slice(-3)}`,
     email,
-    address: `${index + 1} ${streets[index % streets.length]}, ${towns[index % towns.length]}, ZZ99 1AA`,
+    address: `${index + 1} ${streets[index % streets.length]}, ${towns[index % towns.length]}, ${postcodes[index % postcodes.length]}`,
     emergencyContactName: `${firstNames[emergencyContactIndex]} ${lastNames[(index * 7) % lastNames.length]}`,
-    emergencyContactPhone: `01632 960${String(index + 201).padStart(3, "0")}`,
+    emergencyContactPhone: `07700 900${String(index + 201).padStart(3, "0").slice(-3)}`,
   };
 }
 

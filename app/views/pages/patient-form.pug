@@ -18,7 +18,7 @@ block content
         label(for="dateOfBirth") Date of birth
         input#dateOfBirth(name="dateOfBirth" type="date" required max=new Date().toISOString().slice(0, 10) value=formData.dateOfBirth || "")
         label(for="phone") Phone
-        input#phone(name="phone" type="tel" maxlength="40" value=formData.phone || "")
+        input#phone(name="phone" type="tel" maxlength="40" placeholder="07700 900123" value=formData.phone || "")
         label(for="email") Email
         input#email(name="email" type="email" maxlength="190" value=formData.email || "")
         label(for="address") Address
@@ -26,7 +26,7 @@ block content
         label(for="emergencyContactName") Emergency contact name
         input#emergencyContactName(name="emergencyContactName" maxlength="120" value=formData.emergencyContactName || "")
         label(for="emergencyContactPhone") Emergency contact phone
-        input#emergencyContactPhone(name="emergencyContactPhone" type="tel" maxlength="40" value=formData.emergencyContactPhone || "")
+        input#emergencyContactPhone(name="emergencyContactPhone" type="tel" maxlength="40" placeholder="07700 900123" value=formData.emergencyContactPhone || "")
         .form-actions
             a.button.button-secondary(href="/patients") Cancel
             button.button.button-primary(type="submit") Save patient
