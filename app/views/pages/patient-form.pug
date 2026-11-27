@@ -1,0 +1,32 @@
+extends ../layout
+
+block content
+    section.page-heading
+        p.eyebrow Patient directory
+        h1= formTitle || "Register a patient"
+        p.lead Add demographic and emergency contact information.
+    if error
+        p.form-error(role="alert")= error
+    form.form-card.form-grid(action=formAction || "/patients" method="POST")
+        input(type="hidden" name="_csrf" value=csrfToken)
+        label(for="firstName") First name
+        input#firstName(name="firstName" required maxlength="80" value=formData.firstName || "")
+        label(for="lastName") Last name
+        input#lastName(name="lastName" required maxlength="80" value=formData.lastName || "")
+        label(for="preferredName") Preferred name
+        input#preferredName(name="preferredName" maxlength="80" value=formData.preferredName || "")
+        label(for="dateOfBirth") Date of birth
+        input#dateOfBirth(name="dateOfBirth" type="date" required max=new Date().toISOString().slice(0, 10) value=formData.dateOfBirth || "")
+        label(for="phone") Phone
+        input#phone(name="phone" type="tel" maxlength="40" value=formData.phone || "")
+        label(for="email") Email
+        input#email(name="email" type="email" maxlength="190" value=formData.email || "")
+        label(for="address") Address
+        textarea#address(name="address" rows="3")= formData.address || ""
+        label(for="emergencyContactName") Emergency contact name
+        input#emergencyContactName(name="emergencyContactName" maxlength="120" value=formData.emergencyContactName || "")
+        label(for="emergencyContactPhone") Emergency contact phone
+        input#emergencyContactPhone(name="emergencyContactPhone" type="tel" maxlength="40" value=formData.emergencyContactPhone || "")
+        .form-actions
+            a.button.button-secondary(href="/patients") Cancel
+            button.button.button-primary(type="submit") Save patient

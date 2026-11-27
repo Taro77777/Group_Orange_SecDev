@@ -1,0 +1,28 @@
+{
+  "name": "practicedesk-demo",
+  "version": "1.0.0",
+  "description": "A synthetic-data GP practice coursework demo with role-based access.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test",
+    "seed:synthetic": "node scripts/seedSyntheticData.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^10.0.0",
+    "express": "^4.22.1",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.1",
+    "luxon": "^3.7.2",
+    "multer": "^2.1.1",
+    "mysql": "^2.18.1",
+    "mysql2": "^2.3.3",
+    "pug": "^3.0.4"
+  },
+  "devDependencies": {
+    "nightwatch": "^3.15.0"
+  }
+}

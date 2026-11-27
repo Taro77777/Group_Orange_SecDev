@@ -1,0 +1,104 @@
+extends ../layout
+
+block content
+    a.back-link(href="/patients") ← Patient directory
+    section.patient-heading
+        div
+            p.eyebrow= "Patient record PD-" + String(patient.id).padStart(5, "0")
+            h1= [patient.preferred_name || patient.first_name, patient.last_name].join(" ")
+            p.lead= "Date of birth: " + patient.date_of_birth
+        span.record-status Demographic record
+
+    .record-grid
+        section.panel
+            .section-title
+                h2 Contact details
+                a.table-link(href="/patients/" + patient.id + "/edit") Edit
+            dl.detail-list
+                dt Phone
+                dd= patient.phone || "Not recorded"
+                dt Email
+                dd= patient.email || "Not recorded"
+                dt Address
+                dd= patient.address || "Not recorded"
+                dt Emergency contact
+                dd= patient.emergency_contact_name || "Not recorded"
+                dt Emergency contact phone
+                dd= patient.emergency_contact_phone || "Not recorded"
+
+        if canReadClinical
+            section.panel
+                .section-title
+                    div
+                        p.eyebrow Care team only
+                        h2 Clinical history and notes
+                if clinicalEntries.length
+                    .timeline
+                        each entry in clinicalEntries
+                            article.timeline-entry
+                                .entry-heading
+                                    span.entry-type= entry.entry_type.replace("_", " ")
+                                    time= entry.created_at
+                                p.entry-content= entry.content
+                                p.entry-author= "Recorded by " + entry.author
+                else
+                    p.empty-inline No clinical notes have been added.
+
+                if canWriteClinical
+                    form.form-stack.entry-form(action="/patients/" + patient.id + "/clinical" method="POST")
+                        input(type="hidden" name="_csrf" value=csrfToken)
+                        label(for="entryType") Record category
+                        select#entryType(name="entryType" required)
+                            option(value="history") Medical history
+                            option(value="personal_issue") Personal issue / concern
+                            option(value="clinical_note") Clinical note
+                            option(value="observation") Observation
+                        label(for="content") Note
+                        textarea#content(name="content" rows="4" maxlength="5000" required)
+                        button.button.button-primary(type="submit") Add note
+        else
+            section.panel.restricted-panel
+                p.eyebrow Restricted information
+                h2 Clinical record hidden
+                p Clinical history, personal issues, notes, and medication tracking are only visible to doctors and nurses.
+
+        if canReadMedication
+            section.panel.medication-panel
+                .section-title
+                    div
+                        p.eyebrow Care team only
+                        h2 Medication tracking
+                    span.small-tag Tracking only
+                if medications.length
+                    .medication-list
+                        each medication in medications
+                            article.medication-item
+                                div
+                                    strong= medication.name
+                                    span= medication.dose
+                                    if medication.schedule
+                                        span= medication.schedule
+                                    if medication.tracking_note
+                                        p= medication.tracking_note
+                                    span.entry-author= "Recorded by " + medication.recorded_by_name
+                                span(class="status-pill " + medication.status)= medication.status
+                                if canWriteMedication
+                                    form(action="/patients/" + patient.id + "/medications/" + medication.id + "/status" method="POST")
+                                        input(type="hidden" name="_csrf" value=csrfToken)
+                                        input(type="hidden" name="status" value=medication.status === "active" ? "stopped" : "active")
+                                        button.link-button(type="submit")= medication.status === "active" ? "Mark stopped" : "Mark active"
+                else
+                    p.empty-inline No medication tracking entries.
+
+                if canWriteMedication
+                    form.form-stack.entry-form(action="/patients/" + patient.id + "/medications" method="POST")
+                        input(type="hidden" name="_csrf" value=csrfToken)
+                        label(for="medName") Medication name
+                        input#medName(name="name" maxlength="160" required)
+                        label(for="medDose") Dose (as recorded)
+                        input#medDose(name="dose" maxlength="120" required)
+                        label(for="medSchedule") Schedule (optional)
+                        input#medSchedule(name="schedule" maxlength="160")
+                        label(for="trackingNote") Tracking note (optional)
+                        textarea#trackingNote(name="trackingNote" maxlength="500" rows="2")
+                        button.button.button-primary(type="submit") Add tracking entry

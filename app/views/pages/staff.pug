@@ -1,0 +1,56 @@
+extends ../layout
+
+block content
+    section.page-heading
+        p.eyebrow Access management
+        h1 Staff accounts
+        p.lead Create accounts and assign practice roles. Only administrators can manage staff.
+
+    if error
+        p.form-error(role="alert")= error
+
+    section.panel.staff-create
+        h2 Add staff member
+        form.form-grid(action="/staff" method="POST")
+            input(type="hidden" name="_csrf" value=csrfToken)
+            label(for="fullName") Full name
+            input#fullName(name="fullName" required maxlength="120")
+            label(for="email") Email address
+            input#email(name="email" type="email" required maxlength="190")
+            label(for="role") Role
+            select#role(name="role" required)
+                option(value="Doctor") Doctor
+                option(value="Nurse") Nurse
+                option(value="Receptionist") Receptionist
+                option(value="Practice administrator") Practice administrator
+            label(for="password") Temporary password
+            input#password(name="password" type="password" required minlength="12" autocomplete="new-password")
+            .form-actions
+                button.button.button-primary(type="submit") Create staff account
+
+    section.panel
+        h2 Current team
+        .table-wrap
+            table
+                thead
+                    tr
+                        th Name
+                        th Email
+                        th Role
+                        th Status
+                        th Account access
+                tbody
+                    each staffMember in staffMembers
+                        tr
+                            td= staffMember.full_name
+                            td= staffMember.email
+                            td= staffMember.role
+                            td= staffMember.is_active ? "Active" : "Inactive"
+                            td
+                                if staffMember.id === currentUser.id
+                                    span.table-subtext Signed in
+                                else
+                                    form.inline-form(action="/staff/" + staffMember.id + "/active" method="POST")
+                                        input(type="hidden" name="_csrf" value=csrfToken)
+                                        input(type="hidden" name="active" value=staffMember.is_active ? "false" : "true")
+                                        button.link-button(type="submit")= staffMember.is_active ? "Deactivate" : "Reactivate"

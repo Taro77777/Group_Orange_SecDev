@@ -1,0 +1,35 @@
+
+.post-box 
+    .top-section
+        .left-side
+            img.avatar(src="/images/none-avatar.svg" alt="User Avatar")
+            .user-info
+                .top-line
+                    a.username(href="/user/" + user.id)= user.name
+                    span.dot •
+                    span.post-time Created #{user.elapsedTime}
+                .role Student
+        .right-side
+            .container 
+                .community-name
+                    if (user.isMod)
+                        b Moderator
+                    else   
+                        b User
+            //- JE - Added dropdown menu to the three dots button.
+            //- When a mod is viewing a non-mod user, a Ban option appears in the menu.
+            //- toggleMenu is an existing JS function used elsewhere in the project.
+            button.icon-btn(type="button" onclick="toggleMenu(this)")
+                img.options(src="/images/icons/three-vertical-dots.svg" alt="Options Icon")
+            ul.dropdown-menu
+                //- JE - Shows Ban or Unban depending on the user's current banned status.
+                //- Only visible to mods, and never shown for other mods.
+                if content.session.user.isMod && !user.isMod
+                    if user.isBanned
+                        li
+                            a(href="/user/unban/" + user.id) Unban
+                    else
+                        li
+                            a(href="/user/ban/" + user.id) Ban
+    .post-content 
+        p= user.bio

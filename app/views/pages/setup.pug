@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+    section.auth-panel
+        p.eyebrow First-time setup
+        h1 Create the practice administrator
+        p.help-text
+            | This one-time account can add doctors, nurses, and receptionists.
+            | Choose a unique email and a password of at least 12 characters.
+        if error
+            p.form-error(role="alert")= error
+        form.form-stack(action="/setup" method="POST")
+            input(type="hidden" name="_csrf" value=csrfToken)
+            label(for="fullName") Full name
+            input#fullName(name="fullName" required maxlength="120" autocomplete="name")
+            label(for="email") Email address
+            input#email(name="email" type="email" required maxlength="190" autocomplete="email")
+            label(for="password") Password
+            input#password(name="password" type="password" required minlength="12" autocomplete="new-password")
+            button.button.button-primary(type="submit") Create administrator
+        p.minor-link
+            a(href="/") Back to welcome page

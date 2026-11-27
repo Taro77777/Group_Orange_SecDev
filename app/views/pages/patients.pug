@@ -1,0 +1,40 @@
+extends ../layout
+
+block content
+    section.page-heading.heading-with-action
+        div
+            p.eyebrow Patient directory
+            h1 Patients
+            p.lead Demographic records only; clinical details are restricted to care staff.
+        a.button.button-primary(href="/patients/new") Add patient
+
+    form.search-form(action="/patients" method="GET")
+        label.visually-hidden(for="search") Search patient records
+        input#search(type="search" name="search" value=search placeholder="Search name or record number")
+        button.button.button-secondary(type="submit") Search
+
+    if patients.length
+        .table-wrap
+            table
+                thead
+                    tr
+                        th Record
+                        th Patient
+                        th Date of birth
+                        th Contact
+                        th
+                tbody
+                    each patient in patients
+                        tr
+                            td= "PD-" + String(patient.id).padStart(5, "0")
+                            td
+                                strong= patient.preferred_name || patient.first_name
+                                span.table-subtext= patient.last_name
+                            td= patient.date_of_birth
+                            td= patient.phone || patient.email || "Not recorded"
+                            td
+                                a.table-link(href="/patients/" + patient.id) View record
+    else
+        .empty-state
+            h2 No matching records
+            p Add a synthetic patient or change your search.

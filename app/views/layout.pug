@@ -1,0 +1,27 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="utf-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title= title ? title + " | PracticeDesk" : "PracticeDesk"
+        link(rel="stylesheet", href="/styles/gp.css")
+    body
+        header.app-header
+            a.brand(href=currentUser ? "/dashboard" : "/") PracticeDesk
+            if currentUser
+                nav.app-nav(aria-label="Main navigation")
+                    a(href="/dashboard") Overview
+                    a(href="/patients") Patients
+                    if currentUser.role === "Practice administrator"
+                        a(href="/staff") Staff
+                .account-menu
+                    span.account-name= currentUser.fullName
+                    span.role-badge= currentUser.role
+                    form(action="/logout" method="POST")
+                        input(type="hidden" name="_csrf" value=csrfToken)
+                        button.link-button(type="submit") Sign out
+        main.page-shell
+            block content
+        footer.app-footer
+            span PracticeDesk
+            span Demonstration software — not a clinical system.

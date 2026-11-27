@@ -1,0 +1,18 @@
+extends ../layout
+
+block content
+    section.auth-panel
+        p.eyebrow Staff access
+        h1 Sign in to PracticeDesk
+        p.help-text Use your practice staff account.
+        if error
+            p.form-error(role="alert")= error
+        form.form-stack(action="/login" method="POST")
+            input(type="hidden" name="_csrf" value=csrfToken)
+            label(for="email") Email address
+            input#email(name="email" type="email" required autocomplete="username")
+            label(for="password") Password
+            input#password(name="password" type="password" required autocomplete="current-password")
+            button.button.button-primary(type="submit") Sign in
+        p.minor-link
+            a(href="/") Back to welcome page

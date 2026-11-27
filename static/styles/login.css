@@ -1,0 +1,524 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #16674e;
+  height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #00b47d, #004e36);
+}
+
+.shape {
+  position: absolute;
+
+  transform: rotate(-45deg);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.shape-1 {
+  background: #004e36;
+  top: -170%;
+  left: -85%;
+  width: 350vw;
+  height: 50%;
+}
+
+.shape-2 {
+  background: #16674e;
+  top: -10%;
+  left: -65%;
+  width: 270vw;
+  height: 40%;
+}
+
+.shape-3 {
+  background: #009668;
+  top: 30%;
+  left: -20%;
+  width: 250vw;
+  height: 40%;
+}
+.login-card {
+  display: grid;
+  grid-template-columns: 0px 1fr 0px;
+  padding: 60px;
+  border-radius: 28px;
+  background: #fff;
+  z-index: 100;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 100%;
+}
+
+.line {
+  width: 1px;
+  background: #004e36;
+}
+
+.line-1 {
+  height: 100px;
+}
+
+.line-2 {
+  height: 290px;
+}
+
+.login-card .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 60px;
+  gap: 50px;
+}
+
+form label {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #4e4e4e;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 12px 12px 45px;
+  border-radius: 22px;
+  border-width: 1px;
+  background-color: #e2e2e2;
+  border: 1px #b6b6b6 solid;
+}
+
+.input-wrapper svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #666;
+}
+
+input[type="submit"] {
+  background-color: #004e36;
+  width: 334px;
+  height: 60px;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.register-link {
+  display: flex;
+  font-size: 14px;
+  gap: 20px;
+  align-items: center;
+  margin-top: 10px;
+}
+.register-card .back-btn {
+  all: unset;
+  color: #054f00;
+  cursor: pointer;
+}
+
+.simple-register {
+  width: min(540px, calc(100% - 32px));
+  margin: 32px 0;
+  padding: 40px;
+}
+
+.simple-register h1 {
+  margin: 0 0 8px;
+  color: #17231e;
+  font-size: 30px;
+}
+
+.simple-register .register-home {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #004e36;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.register-intro,
+.register-login {
+  color: #64716b;
+}
+
+.simple-register form {
+  margin-top: 24px;
+}
+
+.simple-register form input,
+.simple-register form select,
+.simple-register form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #b6b6b6;
+  border-radius: 8px;
+  background: #f4f6f4;
+  font: inherit;
+}
+
+.simple-register form textarea {
+  resize: vertical;
+}
+
+.simple-register form button {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+}
+
+.register-login {
+  margin: 20px 0 0;
+  text-align: center;
+}
+
+.register-login a {
+  color: #004e36;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .simple-register {
+    padding: 28px 22px;
+  }
+}
+.register-link p {
+  color: #888888;
+}
+/* REGISTER PAGE */
+.register-card {
+  padding: 50px 120px;
+  border-radius: 28px;
+  background: #fff;
+  width: max(590px);
+  z-index: 100;
+  margin: 100px;
+}
+.register-card .top-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 42px;
+}
+.top-bar .progress-bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+}
+.top-bar a {
+  z-index: 2;
+}
+.dot-step {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+}
+.dot-step.active {
+  width: 51px;
+  border-radius: 10px;
+  background-color: #054f00;
+}
+.dot-step.done {
+  background-color: #054f00;
+}
+.step h2 {
+  color: #4e4e4e;
+  font-weight: 700;
+  size: 24px;
+  margin-bottom: 32px;
+}
+
+.step.step-1 h2 span {
+  color: #054f00;
+  display: block;
+}
+.full-name {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 18px;
+  margin-top: 20px;
+}
+.full-name input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background-color: #d9d9d9;
+  border: 1px #b6b6b6 solid;
+}
+.step {
+  display: none;
+}
+.step.active {
+  display: block;
+}
+.step label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4e4e4e;
+}
+.step.step-1 select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 7px;
+  border: none;
+  background-color: #d9d9d9;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  border: 1px solid #b6b6b6;
+}
+
+.step.step-1 label span {
+  font-size: 14px;
+  color: #888888;
+  margin-left: 4px;
+}
+.step.step-1 label input {
+  display: block;
+  margin-top: 8px;
+}
+.step button {
+  background-color: #b3b3b3;
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 5px;
+  color: #888888;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 20px;
+  cursor: not-allowed;
+}
+.step button.active {
+  background-color: #004e36;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.course-wrapper {
+  position: relative;
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.course-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 7px;
+  background-color: #d9d9d9;
+  border: 1px #b6b6b6 solid;
+}
+
+.course-dropdown {
+  position: absolute;
+  top: 105%;
+  left: 0;
+  width: 100%;
+  background: #e6e6e6;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  max-height: 180px;
+  overflow-y: auto;
+  display: none;
+  z-index: 10;
+}
+
+.course-dropdown.active {
+  display: block;
+}
+
+.course-dropdown li {
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.course-dropdown li:hover {
+  background-color: #f2f2f2;
+}
+
+input.error,
+select.error {
+  border-color: red;
+}
+
+select {
+  color: #888888;
+}
+
+select.filled {
+  color: #000;
+}
+
+/* JE - Red message shown above the login form when the user's account has been banned. */
+.error-message {
+  color: red;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* error */
+input.error,
+select.error {
+  border-color: red;
+}
+
+/* success */
+input.success,
+select.success {
+  border-color: #00a86b;
+}
+
+.step h2 span {
+  color: #054f00;
+}
+.step.step-2 .input-wrapper {
+  margin-bottom: 20px;
+}
+.step.step-3 .avatar {
+  display: flex;
+  justify-content: center;
+}
+.step.step-3 .avatar-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+}
+.step.step-3 .add-avatar {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: #c3c3c3;
+  width: 50px;
+  height: 50px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.step.step-3 img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.bio {
+  margin-top: 30px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background-color: #d9d9d9;
+  border: 1px #b6b6b6 solid;
+  resize: none;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+.community.selected .select-btn {
+  background-color: #fff;
+  color: black;
+  border: 1px solid #700000;
+}
+.communities {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 5px;
+}
+.communities .community {
+  display: flex;
+  height: 85px;
+  border: 1px solid #b6b6b6;
+  border-radius: 18px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+.communities .community img {
+  object-fit: cover;
+  height: 100%;
+  border-radius: 18px;
+}
+.search-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.search-section .input-wrapper {
+  margin-bottom: 0;
+}
+.communities .community .right-side {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.community .right-side span {
+  font-size: 16px;
+  color: #4e4e4e;
+  font-weight: bold;
+}
+.community .right-side .followers {
+  font-size: 12px;
+  color: #4e4e4e;
+  font-weight: normal;
+}
+.community .right-side button {
+  width: 97px;
+  height: 20px;
+  border: none;
+  border-radius: 20px;
+  background-color: #004e36;
+  color: #fff;
+  font-size: 12px;
+  margin: 0;
+  cursor: pointer;
+}
+.step.step-4 h2 span {
+  display: block;
+  color: #7f7f7f;
+  font-size: 16px;
+  font-weight: normal;
+  margin-top: 8px;
+}
+.full-count span {
+  font-size: 24px;
+  color: #7f7f7f;
+}

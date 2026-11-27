@@ -1,0 +1,8 @@
+extends ../layout
+
+block content
+    section.empty-state
+        p.eyebrow Access restricted
+        h1 You don’t have permission to view this page.
+        p= message || "Your staff role does not allow this action."
+        a.button.button-secondary(href="/dashboard") Return to overview

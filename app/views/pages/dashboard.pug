@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+    section.page-heading
+        p.eyebrow Practice overview
+        h1 Welcome, #{staff.fullName}
+        p.lead Your role is #{staff.role.toLowerCase()}.
+
+    section.stat-grid
+        article.stat-card
+            span.stat-label Patient records
+            strong.stat-value= patientCount
+            a(href="/patients") Browse patients
+        if staff.role === "Practice administrator"
+            article.stat-card
+                span.stat-label Staff access
+                strong.stat-value Managed by you
+                a(href="/staff") Manage staff accounts
+
+    section.panel
+        h2 A quick reminder
+        p This training app stores no real patient information. Do not enter real names, contact details, health details, or medication information.

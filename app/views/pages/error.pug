@@ -1,0 +1,8 @@
+extends ../layout
+
+block content
+    section.empty-state
+        p.eyebrow Something went wrong
+        h1 The request could not be completed.
+        p Please try again. If the problem continues, contact the practice administrator.
+        a.button.button-secondary(href=currentUser ? "/dashboard" : "/") Go back
