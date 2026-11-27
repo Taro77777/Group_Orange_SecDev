@@ -44,14 +44,14 @@ const postcodes = [
 
 const histories = [
   "seasonal hay fever",
-  "asthma noted in this synthetic example",
+  "asthma noted in this example",
   "migraine history recorded for demonstration",
   "eczema history recorded for demonstration",
-  "raised blood pressure noted in this synthetic example",
-  "type 2 diabetes noted in this synthetic example",
+  "raised blood pressure noted in this example",
+  "type 2 diabetes noted in this example",
   "osteoarthritis history recorded for demonstration",
   "no ongoing condition listed in this demo record",
-  "recurrent back pain noted in this synthetic example",
+  "recurrent back pain noted in this example",
   "underactive thyroid noted for demonstration",
 ];
 
@@ -70,21 +70,21 @@ const personalIssues = [
 
 const medicationExamples = [
   { name: "Salbutamol inhaler", dose: "100 micrograms per actuation", schedule: "As recorded in demo chart" },
-  { name: "Amlodipine", dose: "5 mg", schedule: "Once daily (synthetic record)" },
-  { name: "Atorvastatin", dose: "20 mg", schedule: "Once daily (synthetic record)" },
-  { name: "Metformin", dose: "500 mg", schedule: "Twice daily (synthetic record)" },
-  { name: "Cetirizine", dose: "10 mg", schedule: "Once daily (synthetic record)" },
-  { name: "Omeprazole", dose: "20 mg", schedule: "Once daily (synthetic record)" },
-  { name: "Levothyroxine", dose: "50 micrograms", schedule: "Once daily (synthetic record)" },
-  { name: "Ramipril", dose: "2.5 mg", schedule: "Once daily (synthetic record)" },
-  { name: "Sertraline", dose: "50 mg", schedule: "Once daily (synthetic record)" },
-  { name: "Ibuprofen", dose: "200 mg", schedule: "Recorded as needed (synthetic record)" },
+  { name: "Amlodipine", dose: "5 mg", schedule: "Once daily" },
+  { name: "Atorvastatin", dose: "20 mg", schedule: "Once daily" },
+  { name: "Metformin", dose: "500 mg", schedule: "Twice daily" },
+  { name: "Cetirizine", dose: "10 mg", schedule: "Once daily" },
+  { name: "Omeprazole", dose: "20 mg", schedule: "Once daily" },
+  { name: "Levothyroxine", dose: "50 micrograms", schedule: "Once daily" },
+  { name: "Ramipril", dose: "2.5 mg", schedule: "Once daily" },
+  { name: "Sertraline", dose: "50 mg", schedule: "Once daily" },
+  { name: "Ibuprofen", dose: "200 mg", schedule: "Recorded as needed" },
 ];
 
 const medicationDisclaimer =
-  "Synthetic training data only. This is not a prescription or clinical advice.";
+  "Demonstration record only. This is not a prescription or clinical advice.";
 
-async function seedSyntheticPatients() {
+async function seedPatientData() {
   const connection = await mysql.createConnection({
     host: process.env.DB_CONTAINER,
     port: Number(process.env.DB_PORT),
@@ -164,17 +164,17 @@ async function seedSyntheticPatients() {
       const clinicalRows = [
         [
           "history",
-          `Synthetic training history: ${histories[index % histories.length]}.`,
+          `Training history: ${histories[index % histories.length]}.`,
         ],
         [
           "personal_issue",
-          `Synthetic training note: patient ${personalIssues[index % personalIssues.length]}.`,
+          `Training note: patient ${personalIssues[index % personalIssues.length]}.`,
         ],
       ];
       if (index % 2 === 0) {
         clinicalRows.push([
           "observation",
-          "Synthetic training observation: follow-up discussion requested; no clinical advice recorded.",
+          "Training observation: follow-up discussion requested; no clinical advice recorded.",
         ]);
       }
 
@@ -216,7 +216,7 @@ async function seedSyntheticPatients() {
         addedClinicalEntries,
         addedMedications,
         skippedExistingPatients: 60 - addedPatients,
-        note: "Synthetic UK-style training data only.",
+        note: "UK-style demonstration data only.",
       }),
     );
   } catch (error) {
@@ -256,7 +256,7 @@ function createPatient(index, email) {
   };
 }
 
-seedSyntheticPatients().catch((error) => {
-  console.error("Synthetic data import failed:", error.message);
+seedPatientData().catch((error) => {
+  console.error("Patient data import failed:", error.message);
   process.exitCode = 1;
 });

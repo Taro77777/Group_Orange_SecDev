@@ -12,22 +12,30 @@ block content
         span.record-status Demographic record
 
     .record-grid
-        section.panel
+        section.panel.record-overview
             .section-title
-                h2 Contact details
+                div
+                    p.eyebrow Patient overview
+                    h2 Contact information
                 if canUpdatePatient
                     a.table-link(href="/patients/" + patient.id + "/edit") Edit
-            dl.detail-list
-                dt Phone
-                dd= patient.phone || "Not recorded"
-                dt Email
-                dd= patient.email || "Not recorded"
-                dt Address
-                dd= patient.address || "Not recorded"
-                dt Emergency contact
-                dd= patient.emergency_contact_name || "Not recorded"
-                dt Emergency contact phone
-                dd= patient.emergency_contact_phone || "Not recorded"
+            .patient-detail-groups
+                section.detail-group
+                    h3 Contact
+                    dl.detail-list
+                        dt Phone
+                        dd= patient.phone || "Not recorded"
+                        dt Email
+                        dd= patient.email || "Not recorded"
+                        dt Address
+                        dd= patient.address || "Not recorded"
+                section.detail-group
+                    h3 Emergency contact
+                    dl.detail-list
+                        dt Name
+                        dd= patient.emergency_contact_name || "Not recorded"
+                        dt Phone
+                        dd= patient.emergency_contact_phone || "Not recorded"
 
         if canReadClinical
             section.panel
@@ -111,13 +119,28 @@ block content
             .section-title
                 div
                     p.eyebrow Patient portal
-                    h2 Patient login access
+                    h2 Portal account
             if patientAccount
-                p.minor-link= "Portal account: " + patientAccount.email
-            form.form-stack.entry-form(action="/patients/" + patient.id + "/access" method="POST")
-                input(type="hidden" name="_csrf" value=csrfToken)
-                label(for="portalEmail") Login email
-                input#portalEmail(name="email" type="email" maxlength="190" value=(patientAccount ? patientAccount.email : patient.email) required autocomplete="email")
-                label(for="portalPassword") Password
-                input#portalPassword(name="password" type="password" maxlength="128" required autocomplete="new-password")
-                button.button.button-primary(type="submit")= patientAccount ? "Update patient login" : "Create patient login"
+                p.minor-link= "Login email: " + patientAccount.email
+                .portal-forms
+                    form.form-stack.entry-form(action="/patients/" + patient.id + "/access/email" method="POST")
+                        input(type="hidden" name="_csrf" value=csrfToken)
+                        h3 Update login email
+                        label(for="portalEmail") New email address
+                        input#portalEmail(name="email" type="email" maxlength="190" value=patientAccount.email required autocomplete="email")
+                        button.button.button-primary(type="submit") Save email
+                    form.form-stack.entry-form(action="/patients/" + patient.id + "/access/password" method="POST")
+                        input(type="hidden" name="_csrf" value=csrfToken)
+                        h3 Change patient password
+                        label(for="portalPassword") New password
+                        input#portalPassword(name="password" type="password" maxlength="128" required autocomplete="new-password")
+                        button.button.button-primary(type="submit") Update password
+            else
+                p.help-text No patient portal account has been created yet.
+                form.form-stack.entry-form(action="/patients/" + patient.id + "/access" method="POST")
+                    input(type="hidden" name="_csrf" value=csrfToken)
+                    label(for="portalEmail") Login email
+                    input#portalEmail(name="email" type="email" maxlength="190" value=(patient.email || "") required autocomplete="email")
+                    label(for="portalPassword") Password
+                    input#portalPassword(name="password" type="password" maxlength="128" required autocomplete="new-password")
+                    button.button.button-primary(type="submit") Create patient login

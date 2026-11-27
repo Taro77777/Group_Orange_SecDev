@@ -395,6 +395,27 @@ async function upsertPatientAccount(patientId, email, password) {
   return getPatientAccount(patientId);
 }
 
+async function updatePatientAccountEmail(patientId, email) {
+  const result = await db.query(
+    `UPDATE gp_patient_accounts
+     SET email = ?, is_active = TRUE
+     WHERE patient_id = ?`,
+    [normalizeEmail(email), patientId],
+  );
+  return result.affectedRows > 0;
+}
+
+async function updatePatientAccountPassword(patientId, password) {
+  const passwordHash = await bcrypt.hash(password, 12);
+  const result = await db.query(
+    `UPDATE gp_patient_accounts
+     SET password_hash = ?, is_active = TRUE
+     WHERE patient_id = ?`,
+    [passwordHash, patientId],
+  );
+  return result.affectedRows > 0;
+}
+
 function normalizeEmail(email) {
   return email.trim().toLowerCase();
 }
@@ -427,4 +448,6 @@ module.exports = {
   getPatientAccountByEmail,
   getPatientAccount,
   upsertPatientAccount,
+  updatePatientAccountEmail,
+  updatePatientAccountPassword,
 };

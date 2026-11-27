@@ -511,8 +511,45 @@ td strong,
   gap: 16px;
 }
 
-.record-grid > .panel:first-child {
-  grid-row: span 2;
+.record-grid > .record-overview,
+.record-grid > .restricted-panel {
+  grid-column: 1 / -1;
+}
+
+.patient-detail-groups,
+.portal-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.portal-forms {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel > .minor-link {
+  margin-top: 8px;
+}
+
+.portal-forms .entry-form {
+  max-width: 520px;
+  margin-top: 0;
+  padding-top: 0;
+  gap: 6px;
+}
+
+.detail-group h3,
+.portal-forms h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.detail-group .detail-list {
+  margin-top: 0;
+  grid-template-columns: 100px minmax(0, 1fr);
 }
 
 .detail-list {
@@ -698,8 +735,9 @@ td strong,
     grid-template-columns: 1fr;
   }
 
-  .record-grid > .panel:first-child {
-    grid-row: auto;
+  .patient-detail-groups,
+  .portal-forms {
+    grid-template-columns: 1fr;
   }
 }
 

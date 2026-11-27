@@ -295,6 +295,48 @@ router.post(
   }),
 );
 
+router.post(
+  "/patients/:id/access/email",
+  requirePermission("patients:update"),
+  asyncHandler(async (req, res) => {
+    const id = parseId(req.params.id);
+    const email = String(req.body.email || "").trim();
+    if (!id || !isValidEmail(email)) {
+      return res.status(400).send("Enter a valid patient login email.");
+    }
+
+    try {
+      const updated = await repository.updatePatientAccountEmail(id, email);
+      if (!updated) {
+        return res.status(404).send("Create a patient portal account first.");
+      }
+    } catch (error) {
+      if (error.code === "ER_DUP_ENTRY") {
+        return res.status(409).send("That patient portal email is already in use.");
+      }
+      throw error;
+    }
+    return res.redirect(`/patients/${id}`);
+  }),
+);
+
+router.post(
+  "/patients/:id/access/password",
+  requirePermission("patients:update"),
+  asyncHandler(async (req, res) => {
+    const id = parseId(req.params.id);
+    const password = String(req.body.password || "");
+    if (!id || !password || password.length > 128) {
+      return res.status(400).send("Enter a valid new patient password.");
+    }
+    const updated = await repository.updatePatientAccountPassword(id, password);
+    if (!updated) {
+      return res.status(404).send("Create a patient portal account first.");
+    }
+    return res.redirect(`/patients/${id}`);
+  }),
+);
+
 router.get(
   "/staff",
   requirePermission("staff:manage"),

@@ -1,12 +1,12 @@
 {
   "name": "practicedesk-demo",
   "version": "1.0.0",
-  "description": "A synthetic-data GP practice coursework demo with role-based access.",
+  "description": "A GP practice coursework demo with role-based access.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "test": "node --test",
-    "seed:synthetic": "node scripts/seedSyntheticData.js"
+    "seed:patients": "node scripts/seedPatientData.js"
   },
   "author": "",
   "license": "ISC",
