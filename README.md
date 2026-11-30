@@ -6,15 +6,24 @@ PracticeDesk is a fictional GP practice website. It supports staff sign-in, pati
 ## Run locally
 
 1. Install Node.js and Docker Desktop.
-2. Ensure the project `.env` points to the existing `RoeStack` database and contains the MySQL credentials used by Docker.
+2. Create a local environment file and set a strong local MySQL password:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Do not commit `.env`. The MySQL data directory is also local and ignored by Git.
 3. Start the services:
 
    ```sh
    docker compose up --build
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000). On first run, choose **Set up the practice** to create the administrator account.
+4. Open [http://localhost:3000](http://localhost:3000). The app creates its schema automatically. On first run, choose **Set up the practice** to create the administrator account.
 5. Open phpMyAdmin at [http://localhost:8081](http://localhost:8081) if you need to inspect the database.
+6. To load synthetic demonstration patients after setup, run `npm run seed:patients`.
+
+The database schema and optional synthetic data are reproducible from the application and seed script; the live MySQL data files and account records are intentionally not stored in Git.
 
 
 ## Roles

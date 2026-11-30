@@ -1,4 +1,7 @@
 .db
+.env
+.env.*
+!.env.example
 db
 db/*
 # Logs
