@@ -16,7 +16,6 @@ PracticeDesk is a fictional GP practice website. It supports staff sign-in, pati
 4. Open [http://localhost:3000](http://localhost:3000). On first run, choose **Set up the practice** to create the administrator account.
 5. Open phpMyAdmin at [http://localhost:8081](http://localhost:8081) if you need to inspect the database.
 
-The app creates its GP-specific tables with a `gp_` prefix in the existing database.
 
 ## Roles
 
